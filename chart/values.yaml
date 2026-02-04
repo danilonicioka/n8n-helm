@@ -16,7 +16,7 @@ image:
   repository: n8nio/n8n
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
-  tag: "stable"
+  tag: "2.4.6"
 imagePullSecrets: []
 
 # The Name to use for the chart. Will be the prefix of all resources aka. The Chart.Name (default is 'n8n')
@@ -35,31 +35,12 @@ hostAliases: []
 ingress:
   enabled: true
   annotations:
-    # Configurações básicas
-    nginx.ingress.kubernetes.io/rewrite-target: /
     nginx.ingress.kubernetes.io/backend-protocol: "HTTP"
-    
-    # Timeouts
     nginx.ingress.kubernetes.io/proxy-body-size: "100m"
     nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
     nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
-    
-    # WebSockets
-    nginx.ingress.kubernetes.io/proxy-http-version: "1.1"
-    nginx.ingress.kubernetes.io/proxy-set-header: "Upgrade $http_upgrade"
-    nginx.ingress.kubernetes.io/proxy-set-header: "Connection $connection_upgrade"
-    
-    # Headers de proxy
-    nginx.ingress.kubernetes.io/proxy-set-header: "X-Real-IP $remote_addr"
-    nginx.ingress.kubernetes.io/proxy-set-header: "X-Forwarded-For $proxy_add_x_forwarded_for"
-    nginx.ingress.kubernetes.io/proxy-set-header: "X-Forwarded-Proto $scheme"
-    nginx.ingress.kubernetes.io/proxy-set-header: "X-Forwarded-Host $host"
-    
-    # Confiança de proxy
     nginx.ingress.kubernetes.io/enable-real-ip: "true"
     nginx.ingress.kubernetes.io/use-forwarded-headers: "true"
-    
-    # SSL
     nginx.ingress.kubernetes.io/ssl-redirect: "true"
     nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
   # define a custom ingress class Name, like "traefik" or "nginx"
@@ -625,8 +606,8 @@ worker:
   # resources, such as Minikube. If you do want to specify resources, uncomment the following
   # lines, adjust them as necessary, and remove the curly braces after 'resources:'.
     limits:
-      cpu: "1000m"
-      memory: "512Mi"
+      cpu: "2"
+      memory: "4Gi"
     requests:
       cpu: "200m"
       memory: "256Mi"
